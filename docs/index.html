@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downshift: every model change, proven on your own traffic</title>
+<meta name="description" content="Open-source, local-first safety layer for LLM model changes: prove a switch on your real traffic, route to the cheapest proven model, watch live quality, auto-revert, and keep audit-ready records.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Downshift: every model change, proven on your own traffic">
+<meta property="og:description" content="Routers guess. Eval tools measure. Downshift proves, switches, watches, reverts and keeps the receipts. Open source, MIT.">
+<meta property="og:url" content="https://arathis1.github.io/downshift/">
+<meta property="og:image" content="https://arathis1.github.io/downshift/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F6F3}
+a{color:#121417}a:hover{color:#0E7A4A}
+h1,h2,h3{font-family:'Space Grotesk',Inter,system-ui,sans-serif}
+code,pre{font-family:'JetBrains Mono',ui-monospace,monospace}
+</style>
+<style>html{scroll-behavior:smooth}</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #121417; background: #F6F6F3; line-height: 1.55; font-size: 16px">
+
+<header style="border-bottom: 1px solid #E3E3DE; background: #F6F6F3">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #121417">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#121417"/><path d="M8 9h12M8 14h8M8 19h4" stroke="#0E7A4A" stroke-width="2.4" stroke-linecap="round"/></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em">Downshift</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+<a href="#loop" style="text-decoration: none">How it works</a>
+<a href="#agents" style="text-decoration: none">Agents</a>
+<a href="#migrate" style="text-decoration: none">Migrations</a>
+<a href="#y2027" style="text-decoration: none">2027</a>
+<a href="#results" style="text-decoration: none">Results</a>
+<a href="#pricing" style="text-decoration: none">Pricing</a>
+<a href="https://github.com/ArathiS1/downshift" style="text-decoration: none">GitHub</a>
+<a href="#start" style="text-decoration: none; background: #121417; color: #FFFFFF; padding: 11px 18px; border-radius: 8px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Get started</a>
+</div>
+</nav>
+</header>
+
+<main id="top">
+<section style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 480px; min-width: 0">
+<p style="margin: 0 0 20px; display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #0E7A4A; background: #E4F2EA; padding: 6px 12px; border-radius: 999px">Open source · Local-first · MIT</p>
+<h1 style="margin: 0; font-size: 60px; line-height: 1.04; letter-spacing: -0.03em; font-weight: 700">Every model change, proven on your own traffic.</h1>
+<p style="margin: 24px 0 0; font-size: 20px; color: #4A5058; max-width: 560px">Downshift replays your real LLM logs against cheaper or replacement models, tells you task by task what is safe to switch, and keeps watching after you ship. Quality drops? It reverts on its own.</p>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<a href="#start" style="text-decoration: none; background: #0E7A4A; color: #FFFFFF; padding: 14px 22px; border-radius: 10px; font-weight: 600; font-size: 16px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Run the demo in 10 seconds</a>
+<a href="https://linkedin.com/in/arathisivaraj" style="text-decoration: none; border: 1px solid #C9CBC4; padding: 14px 22px; border-radius: 10px; font-weight: 600; font-size: 16px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Book a migration check</a>
+</div>
+<p style="margin: 20px 0 0; font-size: 14px; color: #5B616B">Works with any provider through LiteLLM. Your prompts never leave your machine.</p>
+</div>
+
+<div style="flex: 1 1 520px; min-width: 0; background: #0F1115; border-radius: 16px; padding: 22px 24px 26px; box-shadow: 0 1px 0 #00000010, 0 24px 48px -24px #12141740; color: #D9DDE3">
+<div style="display: flex; gap: 7px; margin-bottom: 18px" aria-hidden="true"><span style="width: 11px; height: 11px; border-radius: 50%; background: #3A3F48"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #3A3F48"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #3A3F48"></span></div>
+<pre style="margin: 0; font-size: 13.5px; line-height: 1.75; white-space: pre-wrap; color: #D9DDE3"><span style="color: #8B93A0">$</span> downshift run logs.jsonl -c mid,small,small-ft
+
+<span style="color: #8B93A0">Projected savings:</span> <span style="color: #4ADE9A; font-weight: 500">$3,019/month (75% of $4,031)</span>
+  <span style="color: #4ADE9A">SAFE</span>   customer-reply      frontier → small-ft
+  <span style="color: #4ADE9A">SAFE</span>   invoice-extraction  frontier → small
+  <span style="color: #4ADE9A">SAFE</span>   agent: final answer frontier → small-ft
+  <span style="color: #4ADE9A">SAFE</span>   agent: tool args    frontier → small
+  <span style="color: #4ADE9A">SAFE</span>   ticket-triage       frontier → small
+  <span style="color: #A9B0BB">KEEP</span>   agent: plan         frontier
+  <span style="color: #A9B0BB">KEEP</span>   sql-generation      frontier
+
+<span style="color: #8B93A0">Agent cost per completed task:</span> $0.0085 → <span style="color: #4ADE9A">$0.0041</span>
+<span style="color: #8B93A0">Live watch:</span> 1 automatic revert · invoice-extraction</pre>
+<p style="margin: 16px 0 0; font-size: 12px; color: #9AA1AC; font-family: Inter, sans-serif">Output of the built-in offline demo with simulated models. Your numbers depend on your traffic.</p>
+</div>
+</section>
+
+<section aria-labelledby="triggers-h" style="border-top: 1px solid #E3E3DE; border-bottom: 1px solid #E3E3DE; background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px">
+<h2 id="triggers-h" style="margin: 0 0 28px; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5B616B">Three moments every LLM team faces</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 300px; min-width: 0">
+<h3 style="margin: 0 0 8px; font-size: 22px">The bill keeps growing</h3>
+<p style="margin: 0; color: #4A5058">Everything runs on the most expensive model because that is what the prototype used. Nobody can prove a cheaper one is safe.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0">
+<h3 style="margin: 0 0 8px; font-size: 22px">Your model is being retired</h3>
+<p style="margin: 0; color: #4A5058">Providers retire models on their schedule, not yours. OpenAI removes older GPT-5 and o3 snapshots on <a href="https://developers.openai.com/api/docs/deprecations">December 11, 2026</a>.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0">
+<h3 style="margin: 0 0 8px; font-size: 22px">A new model just shipped</h3>
+<p style="margin: 0; color: #4A5058">Is it cheaper or better for you? Benchmarks can’t say. Your own traffic can, in minutes.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="loop" aria-labelledby="loop-h" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 40px">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; color: #0E7A4A; letter-spacing: 0.04em; text-transform: uppercase">How it works</p>
+<h2 id="loop-h" style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; max-width: 760px">One loop for every model change. Proven before it ships, watched after.</h2>
+<div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 16px">
+<article style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 14px; padding: 28px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0E7A4A">01 · downshift run</p>
+<h3 style="margin: 10px 0 8px; font-size: 24px">Prove</h3>
+<p style="margin: 0; color: #4A5058">Replays a sample of each task type on every candidate. You get SAFE, RISKY or KEEP, with a 95% confidence interval, not a vibe.</p>
+</article>
+<article style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 14px; padding: 28px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0E7A4A">02 · downshift distill</p>
+<h3 style="margin: 10px 0 8px; font-size: 24px">Make</h3>
+<p style="margin: 0; color: #4A5058">No cheap model passes? Export a fine-tuning set from your own logs, train anywhere, then prove the result on held-out traffic.</p>
+</article>
+<article style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 14px; padding: 28px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0E7A4A">03 · Router</p>
+<h3 style="margin: 10px 0 8px; font-size: 24px">Route</h3>
+<p style="margin: 0; color: #4A5058">Each task, or each agent step, goes to the cheapest model proven safe for it. Drop-in LiteLLM config or a three-line SDK.</p>
+</article>
+<article style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 14px; padding: 28px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0E7A4A">04 · GuardedRouter</p>
+<h3 style="margin: 10px 0 8px; font-size: 24px">Watch</h3>
+<p style="margin: 0; color: #4A5058">Shadow-samples the old model on live traffic and compares answers. A CI gate blocks any pull request that breaks a switched route.</p>
+</article>
+<article style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 14px; padding: 28px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0E7A4A">05 · circuit breaker</p>
+<h3 style="margin: 10px 0 8px; font-size: 24px">Revert</h3>
+<p style="margin: 0; color: #4A5058">When there is evidence a task got worse, that task goes back to the old model automatically. Healthy routes stay put.</p>
+</article>
+<article style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 14px; padding: 28px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0E7A4A">06 · downshift ledger</p>
+<h3 style="margin: 10px 0 8px; font-size: 24px">Ledger</h3>
+<p style="margin: 0; color: #4A5058">Every routed call, shadow check and revert, recorded. Savings you can show finance, not projections.</p>
+</article>
+</div>
+</section>
+
+<section id="agents" aria-labelledby="agents-h" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 440px; min-width: 0">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; color: #0E7A4A; letter-spacing: 0.04em; text-transform: uppercase">Built for agents</p>
+<h2 id="agents-h" style="margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em">Cost per completed task, not cost per call.</h2>
+<p style="margin: 20px 0 0; font-size: 18px; color: #4A5058">A cheap model that needs three tries costs more than a pricier one that gets it right once. Downshift routes every agent step on its own and prices the whole task, including the retries a weaker step would cause.</p>
+<ul style="margin: 24px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; color: #2B3036">
+<li style="display: flex; gap: 12px"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#0E7A4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Keep the planner on a frontier model</li>
+<li style="display: flex; gap: 12px"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#0E7A4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Move tool-argument steps to a small model</li>
+<li style="display: flex; gap: 12px"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#0E7A4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>See the real price of a finished task</li>
+</ul>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 16px; padding: 28px">
+<p style="margin: 0 0 20px; font-size: 14px; font-weight: 600; color: #5B616B">Support agent · 3 steps per task · demo data</p>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 8px"><span>Today, all steps on the frontier model</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 500">$0.0085</span></div>
+<div style="height: 12px; background: #EDEDE8; border-radius: 6px"><div style="width: 100%; height: 12px; background: #5B616B; border-radius: 6px"></div></div>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 8px"><span>Off-the-shelf small model on proven steps</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 500">$0.0064</span></div>
+<div style="height: 12px; background: #EDEDE8; border-radius: 6px"><div style="width: 75%; height: 12px; background: #8FBFA6; border-radius: 6px"></div></div>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 8px"><span style="font-weight: 600">After distilling the final-answer step</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #0E7A4A">$0.0041</span></div>
+<div style="height: 12px; background: #EDEDE8; border-radius: 6px"><div style="width: 48%; height: 12px; background: #0E7A4A; border-radius: 6px"></div></div>
+</div>
+</div>
+<p style="margin: 22px 0 0; font-size: 13px; color: #5B616B">Cost per completed task, including expected retries. From the offline demo with simulated models.</p>
+</div>
+</section>
+
+<section id="migrate" aria-labelledby="migrate-h" style="background: #0F1115; color: #E8EAED">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 400px; min-width: 0">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; color: #4ADE9A; letter-spacing: 0.04em; text-transform: uppercase">Migration readiness</p>
+<h2 id="migrate-h" style="margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; color: #FFFFFF">A retirement notice is a deadline. Meet it with proof.</h2>
+<p style="margin: 20px 0 0; font-size: 18px; color: #B4BAC4">Downshift spots retiring models in your logs, replays your traffic on the replacement, and tells you which task types are ready, which need a prompt fix, and which are blocked. It exits non-zero until you’re ready, so it can guard a deploy.</p>
+<pre style="margin: 28px 0 0; background: #181B21; border: 1px solid #262A32; border-radius: 10px; padding: 16px 18px; font-size: 13.5px; line-height: 1.7; white-space: pre-wrap; color: #D9DDE3"><span style="color: #8B93A0">$</span> downshift watch logs.jsonl --feed retirements.json
+<span style="color: #8B93A0">$</span> downshift migrate logs.jsonl --from o3 --to &lt;replacement&gt;</pre>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; background: #181B21; border: 1px solid #262A32; border-radius: 16px; padding: 24px; overflow-x: auto">
+<p style="margin: 0 0 16px; font-size: 14px; color: #9AA1AC">Readiness report · demo data · deadline in 14 days</p>
+<table style="width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 440px">
+<thead><tr style="color: #9AA1AC; text-align: left"><th style="padding: 10px 8px; font-weight: 500; border-bottom: 1px solid #262A32">Task type</th><th style="padding: 10px 8px; font-weight: 500; border-bottom: 1px solid #262A32">Traffic</th><th style="padding: 10px 8px; font-weight: 500; border-bottom: 1px solid #262A32">No worse</th><th style="padding: 10px 8px; font-weight: 500; border-bottom: 1px solid #262A32">Verdict</th></tr></thead>
+<tbody>
+<tr><td style="padding: 12px 8px; border-bottom: 1px solid #22262D">invoice-extraction</td><td style="padding: 12px 8px; border-bottom: 1px solid #22262D">22%</td><td style="padding: 12px 8px; border-bottom: 1px solid #22262D; font-family: 'JetBrains Mono', monospace">98.3%</td><td style="padding: 12px 8px; border-bottom: 1px solid #22262D"><span style="background: #123D2A; color: #6EE7B0; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600">READY</span></td></tr>
+<tr><td style="padding: 12px 8px; border-bottom: 1px solid #22262D">ticket-triage</td><td style="padding: 12px 8px; border-bottom: 1px solid #22262D">18%</td><td style="padding: 12px 8px; border-bottom: 1px solid #22262D; font-family: 'JetBrains Mono', monospace">100.0%</td><td style="padding: 12px 8px; border-bottom: 1px solid #22262D"><span style="background: #123D2A; color: #6EE7B0; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600">READY</span></td></tr>
+<tr><td style="padding: 12px 8px; border-bottom: 1px solid #22262D">customer-reply</td><td style="padding: 12px 8px; border-bottom: 1px solid #22262D">18%</td><td style="padding: 12px 8px; border-bottom: 1px solid #22262D; font-family: 'JetBrains Mono', monospace">96.7%</td><td style="padding: 12px 8px; border-bottom: 1px solid #22262D"><span style="background: #3D2E10; color: #F5C46B; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600">CHECK</span></td></tr>
+<tr><td style="padding: 12px 8px; border-bottom: 1px solid #22262D">agent: final answer</td><td style="padding: 12px 8px; border-bottom: 1px solid #22262D">12%</td><td style="padding: 12px 8px; border-bottom: 1px solid #22262D; font-family: 'JetBrains Mono', monospace">93.3%</td><td style="padding: 12px 8px; border-bottom: 1px solid #22262D"><span style="background: #3D2E10; color: #F5C46B; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600">CHECK</span></td></tr>
+<tr><td style="padding: 12px 8px">sql-generation</td><td style="padding: 12px 8px">6%</td><td style="padding: 12px 8px; font-family: 'JetBrains Mono', monospace">86.7%</td><td style="padding: 12px 8px"><span style="background: #42181B; color: #F9A3A8; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600">BLOCKED</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="neutral-h" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 40px">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; color: #0E7A4A; letter-spacing: 0.04em; text-transform: uppercase">Neutral by design</p>
+<h2 id="neutral-h" style="margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; max-width: 760px">No models to sell. No GPUs to fill. Just evidence.</h2>
+<div style="margin-top: 40px; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 16px; overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 15px; min-width: 720px">
+<thead><tr style="text-align: left; color: #5B616B; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em"><th style="padding: 16px 20px; font-weight: 600; border-bottom: 1px solid #E3E3DE"></th><th style="padding: 16px 20px; font-weight: 600; border-bottom: 1px solid #E3E3DE">Model routers</th><th style="padding: 16px 20px; font-weight: 600; border-bottom: 1px solid #E3E3DE">Eval platforms</th><th style="padding: 16px 20px; font-weight: 600; border-bottom: 1px solid #E3E3DE; color: #0E7A4A">Downshift</th></tr></thead>
+<tbody>
+<tr><td style="padding: 16px 20px; border-bottom: 1px solid #EDEDE8; font-weight: 600">Evidence on your traffic</td><td style="padding: 16px 20px; border-bottom: 1px solid #EDEDE8; color: #4A5058">Generic, learned elsewhere</td><td style="padding: 16px 20px; border-bottom: 1px solid #EDEDE8; color: #4A5058">If you build the tests</td><td style="padding: 16px 20px; border-bottom: 1px solid #EDEDE8">Built from your logs automatically</td></tr>
+<tr><td style="padding: 16px 20px; border-bottom: 1px solid #EDEDE8; font-weight: 600">Reverts on quality, live</td><td style="padding: 16px 20px; border-bottom: 1px solid #EDEDE8; color: #4A5058">Fail over on errors</td><td style="padding: 16px 20px; border-bottom: 1px solid #EDEDE8; color: #4A5058">Alerts, no action</td><td style="padding: 16px 20px; border-bottom: 1px solid #EDEDE8">Per task, with statistics</td></tr>
+<tr><td style="padding: 16px 20px; border-bottom: 1px solid #EDEDE8; font-weight: 600">Agent cost per completed task</td><td style="padding: 16px 20px; border-bottom: 1px solid #EDEDE8; color: #4A5058">Per request</td><td style="padding: 16px 20px; border-bottom: 1px solid #EDEDE8; color: #4A5058">Per trace, no routing</td><td style="padding: 16px 20px; border-bottom: 1px solid #EDEDE8">Per step, retries included</td></tr>
+<tr><td style="padding: 16px 20px; border-bottom: 1px solid #EDEDE8; font-weight: 600">Where your data goes</td><td style="padding: 16px 20px; border-bottom: 1px solid #EDEDE8; color: #4A5058">Through their service</td><td style="padding: 16px 20px; border-bottom: 1px solid #EDEDE8; color: #4A5058">Usually their cloud</td><td style="padding: 16px 20px; border-bottom: 1px solid #EDEDE8">Stays on your machine</td></tr>
+<tr><td style="padding: 16px 20px; font-weight: 600">Works with</td><td style="padding: 16px 20px; color: #4A5058">Their supported models</td><td style="padding: 16px 20px; color: #4A5058">Any</td><td style="padding: 16px 20px">Any provider, plus your router</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="y2027" aria-labelledby="y2027-h" style="background: #0F1115; color: #E8EAED">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; color: #4ADE9A; letter-spacing: 0.04em; text-transform: uppercase">Built for 2027</p>
+<h2 id="y2027-h" style="margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; color: #FFFFFF; max-width: 820px">Ready for how AI teams will actually work next year.</h2>
+<p style="margin: 18px 0 0; font-size: 18px; color: #B4BAC4; max-width: 760px">Agent projects live or die on cost, value and risk controls. AI regulation is asking for records of what changed and why. Downshift gives you all three without changing your stack.</p>
+<div style="margin-top: 44px; display: flex; flex-wrap: wrap; gap: 16px">
+<article style="flex: 1 1 340px; min-width: 0; background: #181B21; border: 1px solid #262A32; border-radius: 14px; padding: 26px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4ADE9A">downshift serve</p>
+<h3 style="margin: 10px 0 8px; font-size: 22px; color: #FFFFFF">Drop-in proxy</h3>
+<p style="margin: 0; color: #B4BAC4">Change one base URL. Record real traffic first, then route it to proven models. No code changes in your app.</p>
+</article>
+<article style="flex: 1 1 340px; min-width: 0; background: #181B21; border: 1px solid #262A32; border-radius: 14px; padding: 26px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4ADE9A">downshift import</p>
+<h3 style="margin: 10px 0 8px; font-size: 22px; color: #FFFFFF">Uses the traces you have</h3>
+<p style="margin: 0; color: #B4BAC4">Imports OpenTelemetry GenAI, OpenInference and Langfuse traces, so the test set builds itself.</p>
+</article>
+<article style="flex: 1 1 340px; min-width: 0; background: #181B21; border: 1px solid #262A32; border-radius: 14px; padding: 26px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4ADE9A">approve · verify</p>
+<h3 style="margin: 10px 0 8px; font-size: 22px; color: #FFFFFF">Audit-ready change records</h3>
+<p style="margin: 0; color: #B4BAC4">Every model change carries hashed evidence, the method used and who signed it off. Tampering shows up.</p>
+</article>
+<article style="flex: 1 1 340px; min-width: 0; background: #181B21; border: 1px solid #262A32; border-radius: 14px; padding: 26px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4ADE9A">max-cost-per-hour</p>
+<h3 style="margin: 10px 0 8px; font-size: 22px; color: #FFFFFF">Spend cap and spike alerts</h3>
+<p style="margin: 0; color: #B4BAC4">Blocks runaway agents and cost-exhaustion traffic, and flags any task whose cost suddenly jumps.</p>
+</article>
+<article style="flex: 1 1 340px; min-width: 0; background: #181B21; border: 1px solid #262A32; border-radius: 14px; padding: 26px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4ADE9A">downshift mcp</p>
+<h3 style="margin: 10px 0 8px; font-size: 22px; color: #FFFFFF">Agents ask before they switch</h3>
+<p style="margin: 0; color: #B4BAC4">An MCP server, so coding agents and assistants check verdicts and routes before changing a model.</p>
+</article>
+<article style="flex: 1 1 340px; min-width: 0; background: #181B21; border: 1px solid #262A32; border-radius: 14px; padding: 26px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4ADE9A">downshift scout</p>
+<h3 style="margin: 10px 0 8px; font-size: 22px; color: #FFFFFF">New model? Find out today</h3>
+<p style="margin: 0; color: #B4BAC4">Suggests cheaper candidates priced on your real token mix, then proves them on your traffic.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section id="results" aria-labelledby="results-h" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 24px">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; color: #0E7A4A; letter-spacing: 0.04em; text-transform: uppercase">Real test, not a demo</p>
+<h2 id="results-h" style="margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; max-width: 820px">What happened when we pointed it at real Indian LLM APIs</h2>
+<p style="margin: 16px 0 0; font-size: 18px; color: #4A5058; max-width: 780px">180 real support-ticket requests through the proxy on Sarvam's API, November 2026. Gemma 4 was the current model; Sarvam-105B and GLM-5.3 Flash were the candidates.</p>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 250px; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 14px; padding: 24px"><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; color: #0E7A4A">100%</p><p style="margin: 6px 0 0; color: #4A5058">no-worse rate for GLM-5.3 Flash on ticket triage (95% CI 92.9–100%), at about half the cost per request. Proven SAFE and routed live.</p></div>
+<div style="flex: 1 1 250px; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 14px; padding: 24px"><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700">2.6×</p><p style="margin: 6px 0 0; color: #4A5058">The model with the cheapest token price cost 2.6× more per answer than the current model, because its thinking tokens are billed as output.</p></div>
+<div style="flex: 1 1 250px; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 14px; padding: 24px"><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700">2 of 3</p><p style="margin: 6px 0 0; color: #4A5058">task types correctly held back (KEEP). A tool that says yes to everything isn't a safety tool.</p></div>
+<div style="flex: 1 1 250px; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 14px; padding: 24px"><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700">8 / 8</p><p style="margin: 6px 0 0; color: #4A5058">live shadow checks passed after routing. Mid-test, one candidate model was retired by its provider, exactly the problem Downshift exists for.</p></div>
+</div>
+<p style="margin: 20px 0 0; font-size: 15px"><a href="https://github.com/ArathiS1/downshift/blob/main/docs/case-studies/sarvam-2026-11.md">Read the full case study, with method and limits →</a></p>
+</section>
+
+<section id="pricing" aria-labelledby="pricing-h" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 40px">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; color: #0E7A4A; letter-spacing: 0.04em; text-transform: uppercase">Pricing</p>
+<h2 id="pricing-h" style="margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em">Free to prove. Pay only from what you save.</h2>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px">
+<article style="flex: 1 1 250px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 20px">Open source</h3>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700">Free</p>
+<p style="margin: 0; color: #4A5058; font-size: 15px">The full CLI and SDK under MIT. Runs on your machine.</p>
+<a href="https://github.com/ArathiS1/downshift" style="margin-top: auto; text-decoration: none; border: 1px solid #C9CBC4; padding: 12px 16px; border-radius: 10px; font-weight: 600; text-align: center; min-height: 44px; box-sizing: border-box">Get it on GitHub</a>
+</article>
+<article style="flex: 1 1 250px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 20px">Migration sprint</h3>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700">from $1,500</p>
+<p style="margin: 0; color: #4A5058; font-size: 15px">We prove your replacement model before the retirement deadline and fix what’s blocked.</p>
+<a href="https://linkedin.com/in/arathisivaraj" style="margin-top: auto; text-decoration: none; border: 1px solid #C9CBC4; padding: 12px 16px; border-radius: 10px; font-weight: 600; text-align: center; min-height: 44px; box-sizing: border-box">Talk to us</a>
+</article>
+<article style="flex: 1 1 250px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 20px">Cost audit</h3>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700">from $500</p>
+<p style="margin: 0; color: #4A5058; font-size: 15px">A proven savings report and a ready routing config for your stack.</p>
+<a href="https://linkedin.com/in/arathisivaraj" style="margin-top: auto; text-decoration: none; border: 1px solid #C9CBC4; padding: 12px 16px; border-radius: 10px; font-weight: 600; text-align: center; min-height: 44px; box-sizing: border-box">Talk to us</a>
+</article>
+<article style="flex: 1 1 250px; min-width: 0; background: #121417; color: #E8EAED; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 20px; color: #FFFFFF">Downshift Cloud</h3>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; color: #FFFFFF">15% <span style="font-size: 16px; font-weight: 500; color: #B4BAC4">of verified savings</span></p>
+<p style="margin: 0; color: #B4BAC4; font-size: 15px">Continuous watch, new-model alerts, team ledger. Minimum $99 a month. Coming soon.</p>
+<a href="https://linkedin.com/in/arathisivaraj" style="margin-top: auto; text-decoration: none; background: #0E7A4A; color: #FFFFFF; padding: 12px 16px; border-radius: 10px; font-weight: 600; text-align: center; min-height: 44px; box-sizing: border-box">Join the waitlist</a>
+</article>
+</div>
+</section>
+
+<section id="start" aria-labelledby="start-h" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 96px">
+<div style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 20px; padding: 56px 48px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 420px; min-width: 0">
+<h2 id="start-h" style="margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em">See the whole loop before lunch.</h2>
+<p style="margin: 16px 0 0; font-size: 18px; color: #4A5058">The demo runs offline with no API keys: prove, make, route, watch, revert and migrate on synthetic traffic. <code style="font-size: 15px">downshift doctor</code> checks your setup first.</p>
+</div>
+<pre style="flex: 1 1 380px; min-width: 0; margin: 0; background: #0F1115; color: #D9DDE3; border-radius: 12px; padding: 22px 24px; font-size: 15px; line-height: 1.8; white-space: pre-wrap"><span style="color: #8B93A0">$</span> git clone https://github.com/ArathiS1/downshift
+<span style="color: #8B93A0">$</span> cd downshift &amp;&amp; pip install -e ".[all]"
+<span style="color: #8B93A0">$</span> downshift doctor
+<span style="color: #8B93A0">$</span> downshift demo</pre>
+</div>
+</section>
+</main>
+
+<footer style="border-top: 1px solid #E3E3DE">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px; color: #5B616B">
+<span>Downshift · open source under MIT · built by <a href="https://linkedin.com/in/arathisivaraj">Arathi Sivaraj</a></span>
+<span style="display: flex; gap: 24px"><a href="https://github.com/ArathiS1/downshift">GitHub</a><a href="#loop">Docs</a><a href="https://linkedin.com/in/arathisivaraj">LinkedIn</a></span>
+</div>
+</footer>
+</div>
+</body>
+</html>

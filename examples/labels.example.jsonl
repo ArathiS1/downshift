@@ -1,0 +1,3 @@
+{"prompt": "Customer: I was charged twice this month.", "a": "Sorry about that! I've refunded the duplicate charge; you'll see it in 3-5 business days.", "b": "Please contact support.", "human": "A"}
+{"prompt": "Classify: the app crashes on export", "a": "bug", "b": "bug", "human": "TIE"}
+{"prompt": "Summarise: Q3 revenue rose 12% on strong exports.", "a": "Revenue fell.", "b": "Q3 revenue grew 12%, driven by exports.", "human": "B"}

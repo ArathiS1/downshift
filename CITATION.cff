@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use Downshift in research or a report, please cite it."
+title: "Downshift: every model change, proven on your own traffic"
+authors:
+  - family-names: Sivaraj
+    given-names: Arathi
+version: 0.4.0
+date-released: 2026-11-29
+license: MIT
+repository-code: "https://github.com/ArathiS1/downshift"
+url: "https://arathis1.github.io/downshift/"
+keywords: [llm, llmops, evaluation, model-routing, cost-optimization, model-migration]

@@ -1,0 +1,29 @@
+name: Bug report
+description: Something doesn't work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: The command you ran, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `downshift doctor`
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Full error output
+      description: Never paste API keys or private prompts.
+      render: text
+  - type: input
+    id: provider
+    attributes:
+      label: Model provider(s) involved
+      placeholder: e.g. OpenAI, Anthropic, Sarvam, Ollama

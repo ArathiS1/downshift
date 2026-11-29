@@ -1,0 +1,10 @@
+[
+  {
+    "model": "o3",
+    "provider": "openai",
+    "shutdown": "2026-12-11",
+    "replacement": null,
+    "source": "https://developers.openai.com/api/docs/deprecations",
+    "note": "Example entry. Check the provider page for exact snapshot names and the recommended replacement."
+  }
+]

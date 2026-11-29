@@ -1,0 +1,34 @@
+name: Downshift gate
+description: Fail the build if a cheaper-model route stops being "no worse" than the baseline.
+branding:
+  icon: trending-down
+  color: green
+inputs:
+  out-dir:
+    description: Folder from a previous `downshift run` (committed to the repo)
+    default: downshift-out
+  judge:
+    description: Judge model for free-text tasks (e.g. gpt-4.1-mini). Leave empty for the offline judge.
+    default: ""
+  prices:
+    description: Optional prices JSON file
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+    - shell: bash
+      run: pip install "downshift-llm[llm] @ git+https://github.com/${{ github.action_repository || github.repository }}@${{ github.action_ref || github.sha }}"
+    - id: gate
+      shell: bash
+      run: |
+        args=("${{ inputs.out-dir }}")
+        [ -n "${{ inputs.judge }}" ] && args+=(--judge "${{ inputs.judge }}")
+        [ -n "${{ inputs.prices }}" ] && args+=(--prices "${{ inputs.prices }}")
+        set +e
+        downshift gate "${args[@]}"
+        code=$?
+        cat "${{ inputs.out-dir }}/gate_summary.md" >> "$GITHUB_STEP_SUMMARY"
+        exit $code

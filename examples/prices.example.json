@@ -1,0 +1,5 @@
+{
+  "your-current-model": {"input": 2.0, "output": 8.0},
+  "your-cheaper-model": {"input": 0.15, "output": 0.6},
+  "ollama/qwen3:8b": {"input": 0.0, "output": 0.0}
+}
