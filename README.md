@@ -216,3 +216,4 @@ answer = guard.complete(messages)
 ## Contributing and license
 
 See [CONTRIBUTING.md](https://github.com/ArathiS1/downshift/blob/main/CONTRIBUTING.md) and [CHANGELOG.md](https://github.com/ArathiS1/downshift/blob/main/CHANGELOG.md). MIT licence. Built by [Arathi Sivaraj](https://linkedin.com/in/arathisivaraj).
+[![M8ven Score](https://m8ven.ai/badge/mcp/arathis1-downshift-jfhqaq?v=e173289c80cf77779a1517a326dbc434)](https://m8ven.ai/mcp/arathis1-downshift-jfhqaq?s=readme)
