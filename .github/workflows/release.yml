@@ -48,7 +48,7 @@ jobs:
           m = re.search(rf"^## {re.escape(tag)}\b.*?$(.*?)(?=^## |\Z)", text, re.S | re.M)
           open("notes.md", "w", encoding="utf-8").write((m.group(1).strip() if m else "See CHANGELOG.md") + "\n")
           PY
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           body_path: notes.md
           files: dist/*
